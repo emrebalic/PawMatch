@@ -204,7 +204,7 @@ BEGIN
     LEFT JOIN sahiplenme_basvurulari sb
         ON sb.hayvan_id = h.hayvan_id
        AND sb.durum = 'Beklemede'
-    WHERE (p_sehir = 'Tumu' OR b.sehir = p_sehir); Tumu şeklinde filtre girildiginde where 1 olur tümünü listeler
+    WHERE (p_sehir = 'Tumu' OR b.sehir = p_sehir) --Tumu şeklinde filtre girildiginde where 1 olur tümünü listeler
     GROUP BY b.barinak_id
     ORDER BY doluluk_yuzdesi DESC, b.barinak_id ASC;
 END;
