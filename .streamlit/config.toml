@@ -1,0 +1,14 @@
+# ==============================================================================
+# PawMatch — Streamlit Tema Yapilandirmasi (SemtPati x Sisli Veteriner Paleti)
+# ==============================================================================
+# Bu dosya tum sayfalarin temel renk paletini kilitler.
+# Varsayilan Streamlit kirmizisi yerine canli turkuaz (#1EC8D2), buz beyaz zemin
+# (#F6FAFF) ve derin lacivert metin (#0A284B) kullanilir.
+# ==============================================================================
+
+[theme]
+primaryColor = "#1EC8D2"
+backgroundColor = "#F6FAFF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0A284B"
+font = "sans serif"

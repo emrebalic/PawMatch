@@ -1,0 +1,76 @@
+-- ============================================================================
+-- DOSYA:   sql/03_views_functions_triggers.sql
+-- SORUMLU: SQL-2 (SQL Is Mantigi Uzmani — 65 Puanlik Cekirdek)
+-- CALISMA SIRASI: 3 / 3  (01_schema.sql ve 02_seed_data.sql'den SONRA!)
+-- ============================================================================
+-- BU DOSYADA NELER YAPILACAK?
+--   Proje duyurusundaki en yuksek puanli (65 puan) maddeleri karsilar:
+--     * Madde 6 : En az 1 VIEW
+--     * Madde 11: Arayuzden parametre alan 3 SQL FONKSIYONU
+--                 (en az birinde RECORD ve CURSOR tanimi-kullanimi ZORUNLU!)
+--     * Madde 12: 2+ TRIGGER (biz 3 adet yapiyoruz) + RAISE NOTICE bildirimi
+--
+-- KILITLI IMZALAR (Arayuz ekibi bu isim ve donus sutunlarina gore kod yazar, DEGISTIRMEYIN!):
+--
+-- 1) VIEW — vw_musait_hayvanlar_detay:
+--    Donen sutunlar:
+--      hayvan_id, mikrocip_no, ad, tur, cins, yas, cinsiyet, saglik_durumu,
+--      asi_durumu, barinak_adi, sehir, toplam_asi_sayisi, foto_url
+--    Kosul: h.durum = 'Barinakta'
+--
+-- 2) FONKSIYON 1 (RECORD + CURSOR ZORUNLU!) — fn_barinak_saglik_ozeti(p_barinak_id INT):
+--    Donus: TABLE(hayvan_id INT, hayvan_adi VARCHAR, tur VARCHAR,
+--                 asi_durumu VARCHAR, saglik_durumu VARCHAR, oncelik_etiketi VARCHAR)
+--    Mantigi: Verilen barinaktaki hayvanlari acik CURSOR ile dolas, RECORD
+--             degiskenine FETCH et; asi/saglik durumuna gore 'Acil Asi Gerekli',
+--             'Tedavi Takibinde' veya 'Sahiplendirmeye Hazir' etiketi uret.
+--
+-- 3) FONKSIYON 2 — fn_uygun_hayvan_ara(p_tur VARCHAR, p_max_yas INT):
+--    Donus: TABLE(hayvan_id INT, mikrocip_no VARCHAR, ad VARCHAR, tur VARCHAR,
+--                 cins VARCHAR, yas INT, asi_durumu VARCHAR,
+--                 barinak_adi VARCHAR, sehir VARCHAR, foto_url VARCHAR)
+--    Mantigi: p_tur = 'Tumu' ise tum turler; aksi halde h.tur = p_tur ve
+--             h.yas <= p_max_yas ve h.durum = 'Barinakta' olanlari dondur.
+--
+-- 4) FONKSIYON 3 — fn_sehir_barinak_doluluk(p_sehir VARCHAR):
+--    Donus: TABLE(barinak_id INT, barinak_adi VARCHAR, kapasite INT,
+--                 mevcut_doluluk INT, doluluk_yuzdesi NUMERIC,
+--                 toplam_sahiplendirme INT, bekleyen_basvuru BIGINT)
+--    Mantigi: p_sehir = 'Tumu' ise tum sehirler; aksi halde b.sehir = p_sehir.
+--
+-- 5) TRIGGER 1 — trg_basvuru_onayla (AFTER UPDATE OF durum ON sahiplenme_basvurulari):
+--    NEW.durum = 'Onaylandi' AND OLD.durum <> 'Onaylandi' oldugunda:
+--      a) hayvanlar.durum = 'Sahiplenildi' yap
+--      b) barinaklar.mevcut_doluluk = mevcut_doluluk - 1, toplam_sahiplendirme + 1
+--      c) Ayni hayvanin diger 'Beklemede' basvurularini 'Reddedildi' yap
+--      d) sistem_loglari tablosuna kayit ekle
+--      e) RAISE NOTICE ile arayuze Turkce bilgilendirme mesaji dondur!
+--
+-- 6) TRIGGER 2 — trg_hayvan_ekle_kapasite (BEFORE INSERT ON hayvanlar):
+--    Yeni hayvan eklenirken:
+--      a) Ilgili barinagin mevcut_doluluk >= kapasite ise RAISE EXCEPTION firlat!
+--      b) Yer varsa barinaklar.mevcut_doluluk = mevcut_doluluk + 1 yap
+--      c) sistem_loglari tablosuna kayit ekle
+--      d) RAISE NOTICE ile guncel doluluk oranini arayuze dondur!
+--
+-- 7) TRIGGER 3 — trg_asi_ekle_durum_guncelle (AFTER INSERT ON asi_kayitlari):
+--    Hayvana yeni asi kaydi eklendiginde:
+--      a) Hayvanin toplam asi sayisini say (>= 2 ise 'Tam', 1 ise 'Eksik')
+--      b) hayvanlar.asi_durumu alanini otomatik guncelle
+--      c) sistem_loglari tablosuna kayit ekle
+--      d) RAISE NOTICE ile arayuze bilgilendirme mesaji dondur!
+-- ============================================================================
+
+-- TODO 1: CREATE OR REPLACE VIEW vw_musait_hayvanlar_detay
+
+-- TODO 2: CREATE OR REPLACE FUNCTION fn_barinak_saglik_ozeti(p_barinak_id INT) [RECORD + CURSOR]
+
+-- TODO 3: CREATE OR REPLACE FUNCTION fn_uygun_hayvan_ara(p_tur VARCHAR, p_max_yas INT)
+
+-- TODO 4: CREATE OR REPLACE FUNCTION fn_sehir_barinak_doluluk(p_sehir VARCHAR)
+
+-- TODO 5: Trigger 1 fonksiyonu ve CREATE TRIGGER trg_basvuru_onayla
+
+-- TODO 6: Trigger 2 fonksiyonu ve CREATE TRIGGER trg_hayvan_ekle_kapasite
+
+-- TODO 7: Trigger 3 fonksiyonu ve CREATE TRIGGER trg_asi_ekle_durum_guncelle

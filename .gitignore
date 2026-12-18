@@ -1,0 +1,16 @@
+# Python & Sanal Ortam
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Yerel Ortam Degiskenleri (ASLA GitHub'a yuklemeyin!)
+.env
+
+# IDE & OS Dosyalari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

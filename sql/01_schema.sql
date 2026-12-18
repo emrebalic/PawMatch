@@ -1,0 +1,58 @@
+-- ============================================================================
+-- DOSYA:   sql/01_schema.sql
+-- SORUMLU: SQL-1 (Veritabani Mimari)
+-- CALISMA SIRASI: 1 / 3  (Once bu dosya, sonra 02_seed_data.sql, sonra 03)
+-- ============================================================================
+-- BU DOSYADA NELER YAPILACAK?
+--   Bu dosya PawMatch veritabaninin tum temel yapisini olusturur.
+--   Proje duyurusundaki su zorunlu maddeleri karsilar:
+--     * Madde 1: En az 4 tablo -> Bizde 6 dengeli tablo olacak
+--     * Madde 2: PRIMARY KEY ve FOREIGN KEY kisitlari
+--     * Madde 3: Silme kisiti (ON DELETE RESTRICT / CASCADE) ve
+--                Sayi kisiti (CHECK: yas 0..30, kapasite > 0, doluluk 0..kapasite)
+--     * Madde 7: En az 1 INDEX (arayuz aramasinda kullanilacak!)
+--     * Madde 8: En az 1 acik SEQUENCE (arayuzden INSERT'te otomatik ID!)
+--
+-- KILITLI TABLO VE SUTUN ISIMLERI (Arayuz ekibi bunlara baglidir, DEGISTIRMEYIN!):
+--   1. barinaklar (barinak_id PK, ad, sehir, adres, kapasite CHECK>0,
+--                  mevcut_doluluk DEFAULT 0 CHECK 0..kapasite,
+--                  toplam_sahiplendirme DEFAULT 0 CHECK>=0)
+--   2. kullanicilar (kullanici_id PK, ad_soyad, email UNIQUE, sifre_hash,
+--                    telefon, rol CHECK ('admin','user'), kayit_tarihi DEFAULT CURRENT_DATE)
+--   3. hayvanlar (hayvan_id PK DEFAULT nextval('seq_hayvan_id'),
+--                 mikrocip_no UNIQUE, ad, tur, cins, yas CHECK 0..30,
+--                 cinsiyet CHECK ('E','D'),
+--                 saglik_durumu CHECK ('Saglikli','Tedavide','Ozel Bakim'),
+--                 asi_durumu CHECK ('Tam','Eksik','Asisiz'),
+--                 durum DEFAULT 'Barinakta' CHECK ('Barinakta','Sahiplenildi','Tedavide'),
+--                 barinak_id FK -> barinaklar(barinak_id) ON DELETE RESTRICT,
+--                 giris_tarihi DEFAULT CURRENT_DATE,
+--                 foto_url VARCHAR(500))
+--   4. asi_kayitlari (asi_id PK,
+--                     hayvan_id FK -> hayvanlar(hayvan_id) ON DELETE CASCADE,
+--                     asi_adi, uygulama_tarihi, sonraki_tarih, veteriner_adi)
+--   5. sahiplenme_basvurulari (basvuru_id PK DEFAULT nextval('seq_basvuru_id'),
+--                              hayvan_id FK -> hayvanlar(hayvan_id) ON DELETE RESTRICT,
+--                              kullanici_id FK -> kullanicilar(kullanici_id) ON DELETE CASCADE,
+--                              basvuru_tarihi DEFAULT CURRENT_TIMESTAMP,
+--                              basvuru_notu,
+--                              durum DEFAULT 'Beklemede' CHECK ('Beklemede','Onaylandi','Reddedildi'),
+--                              degerlendirme_tarihi)
+--   6. sistem_loglari (log_id PK, olay_tipi, aciklama, olusturma_zamani DEFAULT CURRENT_TIMESTAMP)
+--
+-- KILITLI SEQUENCE & INDEX ISIMLERI:
+--   - SEQUENCE: seq_hayvan_id (START 101), seq_basvuru_id (START 1001)
+--   - INDEX:    idx_hayvan_tur_durum ON hayvanlar(tur, durum)
+--   - INDEX:    idx_hayvan_mikrocip  ON hayvanlar(mikrocip_no)
+--
+-- NOT: Sabit metin degerleri (Barinakta, Saglikli, Onaylandi vb.) ASCII tutulur;
+--      arayuz bunlari kullaniciya duzgun Turkce etiketle gosterir.
+-- ============================================================================
+
+-- TODO 1: Tekrar calistirilabilirlik icin onceki tablo/sequence'lari guvenli temizle (DROP ... IF EXISTS CASCADE)
+
+-- TODO 2: SEQUENCE tanimlari (seq_hayvan_id, seq_basvuru_id)
+
+-- TODO 3: 6 tablonun CREATE TABLE komutlari (PK, FK, ON DELETE, CHECK kisitlariyla)
+
+-- TODO 4: INDEX tanimlari (idx_hayvan_tur_durum, idx_hayvan_mikrocip)
