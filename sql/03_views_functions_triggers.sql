@@ -61,9 +61,79 @@
 --      d) RAISE NOTICE ile arayuze bilgilendirme mesaji dondur!
 -- ============================================================================
 
--- TODO 1: CREATE OR REPLACE VIEW vw_musait_hayvanlar_detay
+-- ----------------------------------------------------------------------------
+-- 1. VIEW: vw_musait_hayvanlar_detay (Lab-2 formati — Proje Madde 6)
+--    Sadece 'Barinakta' olan hayvanlari, barinak bilgisi ve asi sayisiyla getirir.
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW vw_musait_hayvanlar_detay AS
+SELECT
+    h.hayvan_id,
+    h.mikrocip_no,
+    h.ad,
+    h.tur,
+    h.cins,
+    h.yas,
+    h.cinsiyet,
+    h.saglik_durumu,
+    h.asi_durumu,
+    b.ad            AS barinak_adi,
+    b.sehir,
+    COUNT(a.asi_id) AS toplam_asi_sayisi,
+    h.foto_url
+FROM hayvanlar h
+JOIN barinaklar b        ON h.barinak_id = b.barinak_id
+LEFT JOIN asi_kayitlari a ON h.hayvan_id = a.hayvan_id
+WHERE h.durum = 'Barinakta'
+GROUP BY h.hayvan_id, b.ad, b.sehir;
 
--- TODO 2: CREATE OR REPLACE FUNCTION fn_barinak_saglik_ozeti(p_barinak_id INT) [RECORD + CURSOR]
+-- ----------------------------------------------------------------------------
+-- 2. FONKSIYON 1 (RECORD + CURSOR): fn_barinak_saglik_ozeti (Lab-7 formati)
+--    Verilen barinaktaki hayvanlari CURSOR + RECORD ile tek tek dolasir,
+--    asi ve saglik durumuna gore oncelik etiketi uretir.
+-- ----------------------------------------------------------------------------
+DROP TYPE IF EXISTS saglik_ozet_tipi CASCADE;
+CREATE TYPE saglik_ozet_tipi AS (
+    hayvan_id       int,
+    hayvan_adi      varchar(50),
+    tur             varchar(30),
+    asi_durumu      varchar(20),
+    saglik_durumu   varchar(20),
+    oncelik_etiketi varchar(30)
+);
+
+CREATE OR REPLACE FUNCTION fn_barinak_saglik_ozeti(p_barinak_id int)
+RETURNS SETOF saglik_ozet_tipi AS $$
+DECLARE
+    satir RECORD;
+    sonuc saglik_ozet_tipi;
+    hayvan_cur CURSOR FOR
+        SELECT h.hayvan_id, h.ad, h.tur, h.asi_durumu, h.saglik_durumu
+        FROM hayvanlar h
+        WHERE h.barinak_id = p_barinak_id
+          AND h.durum <> 'Sahiplenildi'
+        ORDER BY h.hayvan_id;
+BEGIN
+    FOR satir IN hayvan_cur LOOP
+        sonuc.hayvan_id     := satir.hayvan_id;
+        sonuc.hayvan_adi    := satir.ad;
+        sonuc.tur           := satir.tur;
+        sonuc.asi_durumu    := satir.asi_durumu;
+        sonuc.saglik_durumu := satir.saglik_durumu;
+
+        IF satir.asi_durumu = 'Asisiz' THEN
+            sonuc.oncelik_etiketi := 'Acil Asi Gerekli';
+        ELSIF satir.saglik_durumu IN ('Tedavide', 'Ozel Bakim') THEN
+            sonuc.oncelik_etiketi := 'Tedavi Takibinde';
+        ELSIF satir.asi_durumu = 'Eksik' THEN
+            sonuc.oncelik_etiketi := 'Asi Tamamlanmali';
+        ELSE
+            sonuc.oncelik_etiketi := 'Sahiplendirmeye Hazir';
+        END IF;
+
+        RETURN NEXT sonuc;
+    END LOOP;
+END;
+$$ LANGUAGE 'plpgsql';
 
 -- TODO 3: CREATE OR REPLACE FUNCTION fn_uygun_hayvan_ara(p_tur VARCHAR, p_max_yas INT)
 
