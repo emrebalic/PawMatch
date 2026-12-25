@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>Üye ol | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="kayit">
+<header id="ust"></header>
+<main>
+<div class="kap filigran"><div class="kapi">
+<div class="kapi-gorsel" data-tasan="corgi"></div>
+<form class="kutu" id="kayit-form">
+  <div><p class="ust-yazi">Yeni hesap</p><h1 class="cizgi">Aramıza katılın</h1></div>
+  <div class="form-hata" id="form-hata" hidden></div>
+  <label class="alan" for="ad_soyad">Ad soyad
+    <span class="simgeli"><i class="ph-fill ph-user" aria-hidden="true"></i><input id="ad_soyad" name="ad_soyad" type="text" required autocomplete="name"></span></label>
+  <label class="alan" for="email">E-posta
+    <span class="simgeli"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><input id="email" name="email" type="email" required autocomplete="email" placeholder="ornek@eposta.com"></span></label>
+  <label class="alan" for="telefon">Telefon (isteğe bağlı)
+    <span class="simgeli"><i class="ph-fill ph-phone" aria-hidden="true"></i><input id="telefon" name="telefon" type="tel" autocomplete="tel" placeholder="05__ ___ __ __"></span></label>
+  <label class="alan" for="sifre">Şifre
+    <span class="simgeli"><i class="ph-fill ph-lock-key" aria-hidden="true"></i><input id="sifre" name="sifre" type="password" required minlength="4" autocomplete="new-password">
+    <button type="button" data-goster="sifre" aria-label="Şifreyi göster"><i class="ph-fill ph-eye" aria-hidden="true"></i></button></span></label>
+  <button class="dugme">Hesap oluştur</button>
+  <p>Zaten üye misiniz? <a href="giris.html">Giriş yapın</a></p>
+</form>
+</div></div>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>

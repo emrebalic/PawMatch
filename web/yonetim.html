@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2354">
+<title>Yönetim | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+<link rel="stylesheet" href="css/yonetim.css">
+</head>
+<body data-sayfa="yonetim">
+<div class="panel">
+  <aside class="yan" id="yan"></aside>
+  <main class="icerik">
+    <header class="tepe">
+      <h1 id="gorunum-adi"></h1>
+      <label class="simgeli" for="ara"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="ara" placeholder="Ad, cins veya mikroçip" aria-label="Hayvanlarda ara"></label>
+      <button type="button" class="dugme cizgili" id="asi-ac"><i class="ph-bold ph-syringe" aria-hidden="true"></i>Aşı ekle</button>
+      <button type="button" class="dugme" id="ekle-ac"><i class="ph-bold ph-plus" aria-hidden="true"></i>Hayvan ekle</button>
+    </header>
+    <div class="gorunum" id="gorunum"></div>
+  </main>
+</div>
+
+<dialog id="ekle" aria-labelledby="ekle-baslik">
+  <div class="ekle">
+    <form class="ekle-form" id="ekle-form">
+      <div class="levha-bas"><h2 id="ekle-baslik">Hayvan ekle</h2><button type="button" class="kapat" id="ekle-kapat" aria-label="Kapat"><i class="ph-bold ph-x" aria-hidden="true"></i></button></div>
+      <div class="cift">
+        <label class="alan" for="ad">Ad<input id="ad" name="ad" required maxlength="40"></label>
+        <label class="alan" for="mikrocip_no">Mikroçip no<input id="mikrocip_no" name="mikrocip_no" required maxlength="30" placeholder="TR-900-0121"></label>
+        <label class="alan" for="tur">Tür<input id="tur" name="tur" list="turler" required value="Kopek"><datalist id="turler"></datalist></label>
+        <label class="alan" for="cins">Cins (isteğe bağlı)<input id="cins" name="cins"></label>
+        <label class="alan" for="yas">Yaş (1 yaş altı: 0)<input id="yas" name="yas" type="number" min="0" max="30" value="1" required></label>
+        <label class="alan" for="cinsiyet">Cinsiyet<select id="cinsiyet" name="cinsiyet"><option value="D">Dişi</option><option value="E">Erkek</option></select></label>
+        <label class="alan" for="saglik_durumu">Sağlık<select id="saglik_durumu" name="saglik_durumu"><option value="Saglikli">Sağlıklı</option><option value="Tedavide">Tedavide</option><option value="Ozel Bakim">Özel bakım</option></select></label>
+        <label class="alan" for="asi_durumu">Aşı<select id="asi_durumu" name="asi_durumu"><option value="Asisiz">Aşı bekliyor</option><option value="Eksik">Eksik</option><option value="Tam">Aşısı tam</option></select></label>
+        <label class="alan tam" for="barinak_id">Barınak<select id="barinak_id" name="barinak_id"></select></label>
+        <label class="alan tam" for="foto_url">Fotoğraf adresi (isteğe bağlı)<input id="foto_url" name="foto_url" type="url" placeholder="https://"></label>
+      </div>
+      <div class="form-son"><button class="dugme">Kaydet</button><button type="button" class="dugme cizgili" id="ekle-vazgec">Vazgeç</button></div>
+    </form>
+    <aside class="onizleme"><div id="onizleme"></div><small>Kart sitede böyle görünecek</small></aside>
+  </div>
+</dialog>
+
+<dialog id="asi-ekle" class="dialog-tek" aria-labelledby="asi-baslik">
+  <form class="ekle-form" id="asi-form">
+    <div class="levha-bas"><h2 id="asi-baslik">Aşı kaydı ekle</h2><button type="button" class="kapat" id="asi-kapat" aria-label="Kapat"><i class="ph-bold ph-x" aria-hidden="true"></i></button></div>
+    <div class="cift">
+      <label class="alan tam" for="asi_hayvan_id">Hayvan<select id="asi_hayvan_id" name="hayvan_id" required></select></label>
+      <label class="alan tam" for="asi_adi">Aşı adı<input id="asi_adi" name="asi_adi" required placeholder="Örn: Kuduz Asisi, Karma Asi"></label>
+      <label class="alan" for="uygulama_tarihi">Uygulama tarihi<input id="uygulama_tarihi" name="uygulama_tarihi" type="date" required></label>
+      <label class="alan" for="sonraki_tarih">Sonraki doz (isteğe bağlı)<input id="sonraki_tarih" name="sonraki_tarih" type="date"></label>
+      <label class="alan tam" for="veteriner_adi">Veteriner hekim<input id="veteriner_adi" name="veteriner_adi" placeholder="Vet. Dr. Ayşe Yılmaz"></label>
+    </div>
+    <div class="form-son"><button class="dugme">Aşıyı kaydet</button><button type="button" class="dugme cizgili" id="asi-vazgec">Vazgeç</button></div>
+  </form>
+</dialog>
+
+<dialog id="duzenle" class="dialog-tek" aria-labelledby="duz-baslik">
+  <form class="ekle-form" id="duz-form">
+    <div class="levha-bas"><h2 id="duz-baslik">Hayvan kaydını düzenle</h2><button type="button" class="kapat" id="duz-kapat" aria-label="Kapat"><i class="ph-bold ph-x" aria-hidden="true"></i></button></div>
+    <input type="hidden" id="duz_id" name="hayvan_id">
+    <div class="cift">
+      <label class="alan" for="duz_ad">Ad<input id="duz_ad" name="ad" required maxlength="50"></label>
+      <label class="alan" for="duz_tur">Tür<input id="duz_tur" name="tur" required></label>
+      <label class="alan" for="duz_cins">Cins<input id="duz_cins" name="cins"></label>
+      <label class="alan" for="duz_yas">Yaş (1 yaş altı: 0)<input id="duz_yas" name="yas" type="number" min="0" max="30" required></label>
+      <label class="alan" for="duz_cinsiyet">Cinsiyet<select id="duz_cinsiyet" name="cinsiyet"><option value="D">Dişi</option><option value="E">Erkek</option></select></label>
+      <label class="alan" for="duz_saglik">Sağlık<select id="duz_saglik" name="saglik_durumu"><option value="Saglikli">Sağlıklı</option><option value="Tedavide">Tedavide</option><option value="Ozel Bakim">Özel bakım</option></select></label>
+      <label class="alan" for="duz_asi">Aşı<select id="duz_asi" name="asi_durumu"><option value="Asisiz">Aşı bekliyor</option><option value="Eksik">Eksik</option><option value="Tam">Aşısı tam</option></select></label>
+      <label class="alan" for="duz_durum">Durum<select id="duz_durum" name="durum"><option value="Barinakta">Barınakta</option><option value="Tedavide">Tedavide</option><option value="Sahiplenildi">Sahiplenildi</option></select></label>
+      <label class="alan tam" for="duz_foto">Fotoğraf URL<input id="duz_foto" name="foto_url" type="url"></label>
+    </div>
+    <div class="form-son"><button class="dugme">Güncelle</button><button type="button" class="dugme cizgili" id="duz-vazgec">Vazgeç</button></div>
+  </form>
+</dialog>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/yonetim.js"></script>
+</body>
+</html>

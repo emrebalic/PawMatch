@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>PawMatch | Barınaktan sahiplenin</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="anasayfa">
+<header id="ust"></header>
+<main>
+<section class="tanitim filigran" aria-label="Tanıtım">
+<div class="kap">
+<div class="slaytlar">
+  <div class="slayt">
+    <div class="slayt-yazi">
+      <p class="ust-yazi">Sahiplenme</p>
+      <h1 class="cizgi">Barınakta sizi bekleyen biri var</h1>
+      <p class="alt-yazi">Türkiye genelindeki barınaklarda yuva arayan dostlarla tanışın, size uygun olan için başvurun.</p>
+      <div class="slayt-dugme"><a class="dugme" href="hayvanlar.html"><i class="ph-fill ph-paw-print" aria-hidden="true"></i>Dostları görün</a><a class="dugme cizgili" href="#nasil">Nasıl sahiplenilir?</a></div>
+    </div>
+    <div class="slayt-gorsel" data-tasan="badem" data-hayvan="1"></div>
+  </div>
+  <div class="slayt">
+    <div class="slayt-yazi">
+      <p class="ust-yazi">Sağlık kaydı</p>
+      <h2 class="cizgi">Aşıları ve sağlığı baştan bilin</h2>
+      <p class="alt-yazi">Her dostun aşı geçmişi, sonraki doz tarihi ve sağlık durumu kendi sayfasında açık.</p>
+      <div class="slayt-dugme"><a class="dugme" id="slayt-link-2" href="hayvanlar.html"><i class="ph-fill ph-syringe" aria-hidden="true"></i>Sağlık kayıtlarını görün</a></div>
+    </div>
+    <div class="slayt-gorsel" data-tasan="yavru" data-hayvan="17"></div>
+  </div>
+  <div class="slayt">
+    <div class="slayt-yazi">
+      <p class="ust-yazi">Başvuru</p>
+      <h2 class="cizgi">Kendinizi anlatın, yuvanız tanınsın</h2>
+      <p class="alt-yazi">Barınağa kısa bir not yazın. Değerlendirme sonucunu buradan takip edin.</p>
+      <div class="slayt-dugme"><a class="dugme" id="slayt-link-3" href="hayvanlar.html"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i>Hemen başvurun</a><a class="dugme cizgili" href="#sorgula">Başvuru sorgula</a></div>
+    </div>
+    <div class="slayt-gorsel" data-tasan="zeytin" data-hayvan="2"></div>
+  </div>
+</div>
+<div class="slayt-kontrol"><button type="button" class="ok-dugme" id="geri" aria-label="Önceki tanıtım"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button><div id="noktalar" style="display:flex"></div><button type="button" class="ok-dugme" id="ileri" aria-label="Sonraki tanıtım"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button></div>
+</div>
+</section>
+
+<div class="kap">
+<form class="kutu ara" id="ara" action="hayvanlar.html">
+  <fieldset class="turler" id="ara-tur"></fieldset>
+  <label class="alan" for="ara-sehir">Şehir<select id="ara-sehir" name="sehir"><option value="">Tüm şehirler</option></select></label>
+  <label class="alan" for="ara-yas">Yaş<select id="ara-yas" name="yas"></select></label>
+  <button class="dugme" id="ara-dugme"></button>
+</form>
+</div>
+
+<section class="bolum">
+<div class="yeniler">
+  <div class="baslik">
+    <p class="ust-yazi">Yeni gelenler</p>
+    <h2 class="cizgi">Yeni bir yuva arayan dostlar</h2>
+    <p>Barınaklara son günlerde gelenler burada. Tanışmak için bir karta tıklayın.</p>
+    <a class="dugme cizgili" href="hayvanlar.html">Tümünü görün</a>
+    <div class="oklar"><button type="button" class="ok-dugme" data-serit="#yeniler" data-yon="-1" aria-label="Geri kaydır"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button><button type="button" class="ok-dugme" data-serit="#yeniler" data-yon="1" aria-label="İleri kaydır"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button></div>
+  </div>
+  <div class="serit-kap" id="yeniler" tabindex="0" role="region" aria-label="Yeni gelen hayvanlar"></div>
+</div>
+</section>
+
+<section class="bolum filigran sag" id="nasil" style="padding-top:0">
+<div class="kap adimlar">
+  <div class="adim-foto belir">
+    <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=1100&h=1150&fit=crop&q=75&auto=format" alt="Beyaz giysili bir kadın tekir bir kedinin başını iki eliyle seviyor" loading="lazy">
+    <div class="kutu"><i class="ph-fill ph-heart" aria-hidden="true"></i><span><b id="toplam2"></b>dost yuvasını buldu</span></div>
+  </div>
+  <div>
+    <p class="ust-yazi">Nasıl sahiplenilir?</p>
+    <h2 class="cizgi">Barınaktan eve dört adım</h2>
+    <ol>
+      <li><i class="ph-fill ph-user-circle" aria-hidden="true"></i><div><h3>Üye olun</h3><p>Adınız, e-postanız ve telefonunuzla hesap açın.</p></div></li>
+      <li><i class="ph-fill ph-paw-print" aria-hidden="true"></i><div><h3>Dostunuzu seçin</h3><p>Yaşa, türe ve şehre göre arayın; sağlık ve aşı bilgilerine bakın.</p></div></li>
+      <li><i class="ph-fill ph-note-pencil" aria-hidden="true"></i><div><h3>Başvuru notunuzu yazın</h3><p>Evinizi ve günlük düzeninizi kısaca anlatın.</p></div></li>
+      <li><i class="ph-fill ph-house-line" aria-hidden="true"></i><div><h3>Yuvaya götürün</h3><p>Barınak onayladığında dostunuzu teslim alın.</p></div></li>
+    </ol>
+    <a class="dugme" href="kayit.html">Üye olun</a>
+  </div>
+</div>
+</section>
+
+<section class="gece filigran">
+<div class="kap">
+  <div class="gece-bas">
+    <div><p class="ust-yazi">Barınaklar</p><h2 class="cizgi">Barınaklar ne kadar dolu?</h2></div>
+    <p><span class="rakam" id="toplam"></span>dost bugüne kadar bu barınaklardan yuva buldu</p>
+  </div>
+  <div class="halkalar" id="halkalar"></div>
+</div>
+</section>
+
+<section class="bolum" id="sorgula" style="padding-bottom:0">
+<div class="kap">
+  <div class="sorgu-kap">
+    <div id="gozcu"></div>
+    <div class="kutu sorgu">
+      <p class="ust-yazi">Başvuru sorgula</p>
+      <h2>Başvurunuz ne durumda?</h2>
+      <form id="sorgu"><input id="basvuru_no" name="basvuru_no" inputmode="numeric" maxlength="6" placeholder="Başvuru no, örneğin 1005" aria-label="Başvuru numarası"><button class="dugme">Sorgula</button></form>
+      <small>Numaranız, başvurduğunuzda size verilir.</small>
+      <div id="sorgu-sonuc" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>

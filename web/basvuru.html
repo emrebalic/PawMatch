@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>Sahiplenme başvurusu | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="basvuru">
+<header id="ust"></header>
+<main>
+<div class="kap filigran bolum" style="padding-top:36px;padding-bottom:0">
+<div class="basvuru">
+  <aside id="secilen"></aside>
+  <div>
+  <form class="kutu form-kutu" id="basvuru-form">
+    <p class="ust-yazi">Sahiplenme başvurusu</p>
+    <h1 class="cizgi" id="baslik"></h1>
+    <fieldset class="form-bolum"><legend><i class="ph-fill ph-user-circle" aria-hidden="true"></i>İletişim bilgileriniz</legend>
+      <div class="cift">
+      <label class="alan tam" for="ad_soyad">Ad soyad
+    <span class="simgeli"><i class="ph-fill ph-user" aria-hidden="true"></i><input id="ad_soyad" name="ad_soyad" type="text" readonly></span></label>
+      <label class="alan" for="email">E-posta
+    <span class="simgeli"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><input id="email" name="email" type="email" readonly></span></label>
+      <label class="alan" for="telefon">Telefon
+    <span class="simgeli"><i class="ph-fill ph-phone" aria-hidden="true"></i><input id="telefon" name="telefon" type="tel" readonly></span></label>
+      </div><div class="sayac"><span>Bu bilgiler hesabınızdan alınır.</span></div>
+    </fieldset>
+    <fieldset class="form-bolum"><legend><i class="ph-fill ph-note-pencil" aria-hidden="true"></i>Başvuru notunuz</legend>
+      <div class="ipuclari" id="ipuclari">
+        <button type="button" data-metin="Evde yaşayanlar:"><i class="ph-fill ph-house-line" aria-hidden="true"></i>Evde kimler var?</button>
+        <button type="button" data-metin="Gün içinde evde yalnız kalacağı süre:"><i class="ph-fill ph-clock" aria-hidden="true"></i>Ne kadar yalnız kalır?</button>
+        <button type="button" data-metin="Hayvan bakma deneyimim:"><i class="ph-fill ph-paw-print" aria-hidden="true"></i>Deneyiminiz var mı?</button>
+      </div>
+      <textarea id="basvuru_notu" name="basvuru_notu" aria-label="Başvuru notu" placeholder="Evinizi, günlük düzeninizi ve neden bu dostu seçtiğinizi anlatın."></textarea>
+      <div class="sayac"><span>Barınak kararını bu nota bakarak verir.</span><span id="sayac"></span></div>
+    </fieldset>
+    <div class="form-son"><button class="dugme"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i>Başvuruyu gönder</button><a href="hayvanlar.html">Vazgeç</a></div>
+  </form>
+  <div class="kutu basarili" id="basarili" hidden></div>
+  </div>
+</div>
+</div>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>

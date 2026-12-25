@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>Hayvan | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="hayvan">
+<header id="ust"></header>
+<main>
+<div class="kap filigran">
+<div class="gezinti" id="gezinti"></div>
+<section class="kunye" id="kunye"></section>
+</div>
+<section class="bolum"><div class="kap iki">
+  <div><p class="ust-yazi">Sağlık</p><h2 class="cizgi">Aşı kayıtları</h2><ul class="asilar" id="asilar"></ul></div>
+  <aside class="kutu ev" id="ev"></aside>
+</div></section>
+<section class="kap">
+  <div class="bolum-bas"><div><p class="ust-yazi">Diğer dostlar</p><h2>Onlar da yuva arıyor</h2></div>
+  <div class="oklar"><button type="button" class="ok-dugme" data-serit="#benzer" data-yon="-1" aria-label="Geri kaydır"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button><button type="button" class="ok-dugme" data-serit="#benzer" data-yon="1" aria-label="İleri kaydır"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button></div></div>
+  <div class="serit-kap" id="benzer" tabindex="0" role="region" aria-label="Diğer hayvanlar"></div>
+</section>
+<div class="alt-eylem" id="alt-eylem"></div>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>
