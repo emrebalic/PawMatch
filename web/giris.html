@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>Giriş yap | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="giris">
+<header id="ust"></header>
+<main>
+<div class="kap filigran"><div class="kapi">
+<div class="kapi-gorsel" data-tasan="zeytin"></div>
+<form class="kutu" id="giris-form">
+  <div><p class="ust-yazi">Hesabınız</p><h1 class="cizgi">Tekrar hoş geldiniz</h1></div>
+  <div class="form-hata" id="form-hata" hidden></div>
+  <label class="alan" for="email">E-posta
+    <span class="simgeli"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><input id="email" name="email" type="email" required autocomplete="email" placeholder="ornek@pawmatch.com"></span></label>
+  <label class="alan" for="sifre">Şifre
+    <span class="simgeli"><i class="ph-fill ph-lock-key" aria-hidden="true"></i><input id="sifre" name="sifre" type="password" required autocomplete="current-password">
+    <button type="button" data-goster="sifre" aria-label="Şifreyi göster"><i class="ph-fill ph-eye" aria-hidden="true"></i></button></span></label>
+  <button class="dugme">Giriş yap</button>
+  <div class="demo-ipucu"><b>Demo hesaplar:</b><br>Aday: user@pawmatch.com / 123456<br>Yönetici: admin@pawmatch.com / admin123</div>
+  <p>Hesabınız yok mu? <a href="kayit.html">Üye olun</a></p>
+</form>
+</div></div>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>

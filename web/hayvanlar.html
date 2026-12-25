@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113a83">
+<title>Yuva arayan dostlar | PawMatch</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-sayfa="hayvanlar">
+<header id="ust"></header>
+<main>
+<div class="kap filigran">
+<header class="sayfa-bas orta"><p class="ust-yazi">Sahiplenme</p><h1>Yuva arayan dostlar</h1><p class="alt-yazi">Size en uygun olanı bulun, tanışmak için kartına dokunun.</p></header>
+<form class="kutu suzgec" id="suzgec">
+  <fieldset class="turler" id="tur"></fieldset>
+  <label class="alan" for="sehir">Şehir<select id="sehir" name="sehir"><option value="">Tüm şehirler</option></select></label>
+  <label class="alan" for="yas">Yaş<select id="yas" name="yas"></select></label>
+  <label class="alan" for="mikrocip">Mikroçip no<input id="mikrocip" name="mikrocip" type="search" placeholder="Örn: TR-900-0101"></label>
+  <div class="alan bolmeli-kap"><span id="cins-ad">Cinsiyet</span>
+    <div class="bolmeli" role="radiogroup" aria-labelledby="cins-ad">
+      <label><input type="radio" name="cinsiyet" value="" checked><span>Hepsi</span></label>
+      <label><input type="radio" name="cinsiyet" value="D"><span><i class="ph-fill ph-gender-female" aria-hidden="true"></i>Dişi</span></label>
+      <label><input type="radio" name="cinsiyet" value="E"><span><i class="ph-fill ph-gender-male" aria-hidden="true"></i>Erkek</span></label>
+    </div></div>
+</form>
+<div class="liste-ust">
+  <h2 id="sayi" aria-live="polite"></h2>
+  <label class="anahtar" for="basvurusuz"><input type="checkbox" id="basvurusuz">İlgi bekleyenler (Başvurusuz)</label>
+  <label class="anahtar" for="sahipli"><input type="checkbox" id="sahipli">Yuva bulanlar da görünsün</label>
+  <label for="sirala">Sırala<select id="sirala"><option value="yeni">En yeni gelen</option><option value="bekleyen">En uzun bekleyen</option><option value="genc">Önce gençler</option><option value="yasli">Önce yaşlılar</option></select></label>
+</div>
+<div class="izgara" id="liste"></div>
+<div class="daha" id="daha"><button type="button" class="dugme cizgili"></button></div>
+</div>
+</main>
+<footer id="alt"></footer>
+<script src="js/veri.js"></script>
+<script src="js/kesim.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/sayfalar.js"></script>
+</body>
+</html>
