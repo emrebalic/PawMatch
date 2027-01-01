@@ -1,47 +1,17 @@
 -- ============================================================================
 -- DOSYA:   sql/02_seed_data.sql
--- SORUMLU: SQL-1 (Veritabani Mimari)
--- CALISMA SIRASI: 2 / 3  (01_schema.sql'den SONRA, 03'ten ONCE calistirilir!)
 -- ============================================================================
--- BU DOSYADA NELER YAPILACAK?
---   Proje duyurusundaki Madde 1 geregi HER TABLODA EN AZ 10 KAYIT bulunmalidir!
---   Bu dosya 6 tablonun tamamina gercekci, tutarli Turkce test verisi ekler.
+--   Bu dosya 6 tablonun tamamina tutarli Turkce test verisi ekler.
 --
--- HEDEF KAYIT SAYILARI VE TEST SENARYOSU IPUCLARI:
---   1. barinaklar (>= 10 kayit):
---      - Farkli sehirlerde (Istanbul, Ankara, Izmir vb.) barinaklar olsun.
---      - En az 1 barinagin mevcut_doluluk degeri kapasitesine ESIT olsun
---        (Trigger 2 kapasite engeli testinde kullanilacak!).
---      - Diger barinaklarin mevcut_doluluk ve toplam_sahiplendirme degerleri,
---        hayvanlar ve sahiplenme_basvurulari tablolariyla BIREBIR TUTARLI olsun!
---   2. kullanicilar (>= 12 kayit):
---      - En az 2 'admin', 10 'user' olsun.
---      - sifre_hash degerleri Python hashlib.sha256 ile uyumlu olsun
---        (Ornek: '123456' -> '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92').
---   3. hayvanlar (>= 20 kayit):
---      - Kedi, Kopek, Tavsan, Kus gibi cesitli turler; farkli yas ve asi durumlari.
---      - durum = 'Barinakta', 'Sahiplenildi', 'Tedavide' karisik olsun.
---      - Bazi hayvanlara HIC basvuru yapilmamis olsun (EXCEPT sorgusu icin!).
---      - Bazi hayvanlarin HIC basvurusu olmasin (Admin DELETE testi icin!).
---      - foto_url alanina temiz, acik erisimli evcil hayvan gorsel URL'leri ekleyin.
---   4. asi_kayitlari (>= 20 kayit):
---      - Bazi hayvanlarin 0, bazilarinin 1 ('Eksik'), bazilarinin 2+ ('Tam') asisi olsun
---        (Trigger 3 testi icin 1 asili hayvana 2. asiyi ekleyince 'Tam'a donecek!).
---   5. sahiplenme_basvurulari (>= 12 kayit):
---      - 'Beklemede', 'Onaylandi', 'Reddedildi' durumlari karisik olsun.
---      - AYNI hayvana ait EN AZ 2 adet 'Beklemede' basvuru olsun
---        (Trigger 1 testinde biri onaylaninca digeri otomatik 'Reddedildi' olacak!).
---   6. sistem_loglari (>= 10 kayit):
---      - Baslangic sistem olay kayitlari.
 --
--- ONEMLI: Bu dosya 03_views_functions_triggers.sql'den ONCE calistirilmalidir
---         ki trigger'lar seed sirasinda mevcut_doluluk sayilarini cift artirmasin.
+--  Bu dosya 03_views_functions_triggers.sql'den ONCE calistirilmalidir
+--       
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
 -- 1. BARINAKLAR (10 kayit)
 --    Not: 10 numarali barinak (Odunpazari) TAM DOLU (kapasite=1, doluluk=1)
---         Trigger 2 kapasite engeli testinde kullanilacak!
+--         Trigger 2 kapasite engeli testinde kullanilacak
 -- ----------------------------------------------------------------------------
 INSERT INTO barinaklar (ad, sehir, adres, kapasite, mevcut_doluluk, toplam_sahiplendirme) VALUES
     ('Sisli Pati Evi',                    'Istanbul',  'Halaskargazi Cad. No:45 Sisli',        10, 3, 1),
@@ -76,9 +46,8 @@ INSERT INTO kullanicilar (ad_soyad, email, sifre_hash, telefon, rol) VALUES
     ('Nazli Kurt',    'nazli.kurt@mail.com',     '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', '0543 210 10 10', 'user');
 
 -- ----------------------------------------------------------------------------
--- 3. HAYVANLAR (20 kayit -> seq_hayvan_id otomatik 101..120 atar)
+-- 3. HAYVANLAR (20 kayit -> seq_hayvan_id 101..120 atar)
 --    Dagilim: 14 'Barinakta', 2 'Tedavide' (107, 114), 4 'Sahiplenildi' (117..120)
---    Barinak mevcut_doluluk ve toplam_sahiplendirme sayilariyla %100 tutarlidir!
 -- ----------------------------------------------------------------------------
 INSERT INTO hayvanlar (mikrocip_no, ad, tur, cins, yas, cinsiyet, saglik_durumu, asi_durumu, durum, barinak_id, giris_tarihi, foto_url) VALUES
     ('TR-900-0101', 'Pamuk',   'Kedi',   'Van Kedisi',        2, 'D', 'Saglikli',   'Tam',    'Barinakta',    1, '2026-10-05', 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80'),
@@ -105,7 +74,7 @@ INSERT INTO hayvanlar (mikrocip_no, ad, tur, cins, yas, cinsiyet, saglik_durumu,
 -- ----------------------------------------------------------------------------
 -- 4. ASI KAYITLARI (27 kayit)
 --    Kural: 0 asi = 'Asisiz', 1 asi = 'Eksik', 2+ asi = 'Tam'
---    Not: 103 (Boncuk) su an 1 asili ('Eksik') -> Trigger 3 testi icin hazir!
+--    Not: 103 (Boncuk) su an 1 asili ('Eksik') -> Trigger 3 testi icin 
 -- ----------------------------------------------------------------------------
 INSERT INTO asi_kayitlari (hayvan_id, asi_adi, uygulama_tarihi, sonraki_tarih, veteriner_adi) VALUES
     (101, 'Karma Asi',      '2026-10-08', '2027-10-08', 'Vet. Dr. Ayse Yilmaz'),
@@ -137,11 +106,11 @@ INSERT INTO asi_kayitlari (hayvan_id, asi_adi, uygulama_tarihi, sonraki_tarih, v
     (120, 'Parazit Asisi',  '2026-09-26', '2027-03-26', 'Vet. Dr. Ece Arslan');
 
 -- ----------------------------------------------------------------------------
--- 5. SAHIPLENME BASVURULARI (14 kayit -> seq_basvuru_id otomatik 1001..1014 atar)
+-- 5. SAHIPLENME BASVURULARI (14 kayit -> seq_basvuru_id)
 --    Not: 101 (Pamuk) ve 102 (Karabas) icin 2'ser 'Beklemede' basvuru var ->
---         Trigger 1 testinde biri onaylaninca digeri otomatik 'Reddedildi' olacak!
+--         Trigger 1 testinde biri onaylaninca digeri 'Reddedildi' olacak
 --    Not: 103, 105, 106, 109, 110, 112, 113, 115, 116 HIC basvuru almadi ->
---         EXCEPT ("Ilgi Bekleyen Hayvanlar") sorgusu icin hazir!
+--         EXCEPT ("Ilgi Bekleyen Hayvanlar") sorgusu icin 
 -- ----------------------------------------------------------------------------
 INSERT INTO sahiplenme_basvurulari (hayvan_id, kullanici_id, basvuru_tarihi, basvuru_notu, durum, degerlendirme_tarihi) VALUES
     (117,  4, '2026-09-05 10:15:00', 'Evimde daha once kedi baktim, tum ekipmanlarim hazir.',        'Onaylandi',  '2026-09-07 14:30:00'),
@@ -175,7 +144,7 @@ INSERT INTO sistem_loglari (olay_tipi, aciklama, olusturma_zamani) VALUES
     ('HAYVAN_EKLE',    '116 nolu hayvan (Poyraz) Odunpazari barinagina eklendi (kapasite doldu).','2026-11-25 16:45:00');
 
 -- ----------------------------------------------------------------------------
--- 7. KONTROL SORGUSU (Her tabloda >= 10 kayit oldugunu tek bakista dogrula)
+-- 7. KONTROL SORGUSU 
 -- ----------------------------------------------------------------------------
 SELECT 'barinaklar'             AS tablo, COUNT(*) AS kayit_sayisi FROM barinaklar
 UNION ALL

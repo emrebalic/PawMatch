@@ -1,16 +1,7 @@
 -- ============================================================================
 -- DOSYA:   sql/03_views_functions_triggers.sql
--- SORUMLU: SQL-2 (SQL Is Mantigi Uzmani — 65 Puanlik Cekirdek)
--- CALISMA SIRASI: 3 / 3  (01_schema.sql ve 02_seed_data.sql'den SONRA!)
 -- ============================================================================
--- BU DOSYADA NELER YAPILACAK?
---   Proje duyurusundaki en yuksek puanli (65 puan) maddeleri karsilar:
---     * Madde 6 : En az 1 VIEW
---     * Madde 11: Arayuzden parametre alan 3 SQL FONKSIYONU
---                 (en az birinde RECORD ve CURSOR tanimi-kullanimi ZORUNLU!)
---     * Madde 12: 2+ TRIGGER (biz 3 adet yapiyoruz) + RAISE NOTICE bildirimi
---
--- KILITLI IMZALAR (Arayuz ekibi bu isim ve donus sutunlarina gore kod yazar, DEGISTIRMEYIN!):
+-- BU DOSYADA:
 --
 -- 1) VIEW — vw_musait_hayvanlar_detay:
 --    Donen sutunlar:
@@ -44,25 +35,25 @@
 --      b) barinaklar.mevcut_doluluk = mevcut_doluluk - 1, toplam_sahiplendirme + 1
 --      c) Ayni hayvanin diger 'Beklemede' basvurularini 'Reddedildi' yap
 --      d) sistem_loglari tablosuna kayit ekle
---      e) RAISE NOTICE ile arayuze Turkce bilgilendirme mesaji dondur!
+--      e) RAISE NOTICE ile arayuze Turkce bilgilendirme mesaji dondur
 --
 -- 6) TRIGGER 2 — trg_hayvan_ekle_kapasite (BEFORE INSERT ON hayvanlar):
 --    Yeni hayvan eklenirken:
 --      a) Ilgili barinagin mevcut_doluluk >= kapasite ise RAISE EXCEPTION firlat!
 --      b) Yer varsa barinaklar.mevcut_doluluk = mevcut_doluluk + 1 yap
 --      c) sistem_loglari tablosuna kayit ekle
---      d) RAISE NOTICE ile guncel doluluk oranini arayuze dondur!
+--      d) RAISE NOTICE ile guncel doluluk oranini arayuze dondur
 --
 -- 7) TRIGGER 3 — trg_asi_ekle_durum_guncelle (AFTER INSERT ON asi_kayitlari):
 --    Hayvana yeni asi kaydi eklendiginde:
 --      a) Hayvanin toplam asi sayisini say (>= 2 ise 'Tam', 1 ise 'Eksik')
 --      b) hayvanlar.asi_durumu alanini otomatik guncelle
 --      c) sistem_loglari tablosuna kayit ekle
---      d) RAISE NOTICE ile arayuze bilgilendirme mesaji dondur!
+--      d) RAISE NOTICE ile arayuze bilgilendirme mesaji dondur
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
--- 1. VIEW: vw_musait_hayvanlar_detay (Lab-2 formati — Proje Madde 6)
+-- 1. VIEW: vw_musait_hayvanlar_detay 
 --    Sadece 'Barinakta' olan hayvanlari, barinak bilgisi ve asi sayisiyla getirir.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_musait_hayvanlar_detay AS
@@ -82,12 +73,12 @@ SELECT
     h.foto_url
 FROM hayvanlar h
 JOIN barinaklar b        ON h.barinak_id = b.barinak_id
-LEFT JOIN asi_kayitlari a ON h.hayvan_id = a.hayvan_id -- aşı sayıları 0 olanları da kattık
+LEFT JOIN asi_kayitlari a ON h.hayvan_id = a.hayvan_id -- aşı sayıları 0 olanlar
 WHERE h.durum = 'Barinakta'
 GROUP BY h.hayvan_id, b.ad, b.sehir;
 
 -- ----------------------------------------------------------------------------
--- 2. FONKSIYON 1 (RECORD + CURSOR): fn_barinak_saglik_ozeti (Lab-7 formati)
+-- 2. FONKSIYON 1 (RECORD + CURSOR): fn_barinak_saglik_ozeti
 --    Verilen barinaktaki hayvanlari CURSOR + RECORD ile tek tek dolasir,
 --    asi ve saglik durumuna gore oncelik etiketi uretir.
 -- ----------------------------------------------------------------------------
@@ -211,7 +202,7 @@ END;
 $$ LANGUAGE 'plpgsql';
 
 -- ----------------------------------------------------------------------------
--- 5. TRIGGER 1: trg_basvuru_onayla (Lab-7 formati — Proje Madde 12)
+-- 5. TRIGGER 1: trg_basvuru_onayla 
 --    Bir basvuru 'Onaylandi' yapildiginda:
 --      1) Hayvanin durumunu 'Sahiplenildi' yapar
 --      2) Barinagin dolulugunu -1, toplam sahiplendirmesini +1 gunceller
@@ -291,7 +282,7 @@ ON sahiplenme_basvurulari
 FOR EACH ROW EXECUTE PROCEDURE trig_fonk_basvuru_onayla();
 
 -- ----------------------------------------------------------------------------
--- 6. TRIGGER 2: trg_hayvan_ekle_kapasite (Lab-7 formati — Proje Madde 12)
+-- 6. TRIGGER 2: trg_hayvan_ekle_kapasite 
 --    Yeni hayvan eklenirken barinak doluysa RAISE EXCEPTION ile engeller;
 --    yer varsa mevcut_doluluk +1 yapar, log atar ve RAISE NOTICE dondurur.
 -- ----------------------------------------------------------------------------
@@ -339,7 +330,7 @@ ON hayvanlar
 FOR EACH ROW EXECUTE PROCEDURE trig_fonk_hayvan_ekle_kapasite();
 
 -- ----------------------------------------------------------------------------
--- 7. TRIGGER 3: trg_asi_ekle_durum_guncelle (Lab-7 formati — Proje Madde 12)
+-- 7. TRIGGER 3: trg_asi_ekle_durum_guncelle 
 --    Yeni asi kaydi eklendiginde hayvanin toplam asisini sayar:
 --      >= 2 asi -> 'Tam', 1 asi -> 'Eksik' yapar, log atar ve RAISE NOTICE verir.
 -- ----------------------------------------------------------------------------
