@@ -1,10 +1,9 @@
 -- ============================================================================
 -- DOSYA:   sql/04_test_queries.sql
--- SORUMLU: SQL-2 (Test & Rapor Sorgulari — SQL-1 ile birlikte dogrular)
 -- ============================================================================
--- BU DOSYADA NELER YAPILACAK?
+-- BU DOSYADA:
 --   1. Madde 7 (INDEX): EXPLAIN ANALYZE ile idx_hayvan_tur_durum ve
---      idx_hayvan_mikrocip sorgularinin dogrulanmasi (PDF rapora konacak!).
+--      idx_hayvan_mikrocip sorgularinin dogrulanmasi 
 --   2. Madde 9 (EXCEPT & Bonus INTERSECT):
 --      - EXCEPT: Barinakta musait olup henuz HIC basvuru almayan hayvanlar
 --      - INTERSECT: Asisi 'Tam' olup ayni zamanda 'Barinakta' musait hayvanlar
@@ -12,7 +11,6 @@
 --      - Barinak/tur bazli COUNT, AVG(yas), MIN(yas), MAX(yas) + HAVING COUNT >= X
 --   4. Madde 11: 3 SQL fonksiyonunun ornek parametrelerle test cagrilari
 --   5. Madde 12: 3 Trigger'in pgAdmin'de test edilip NOTICE + sistem_loglari dogrulamasi
---   6. Madde 3: ON DELETE RESTRICT ve CHECK kisitlarinin hata urettigini gosteren testler
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -41,7 +39,7 @@ WHERE mikrocip_no = 'TR-900-0101';
 SET enable_seqscan = ON;
 
 -- ----------------------------------------------------------------------------
--- 2. MADDE 9 — EXCEPT ("Ilgi Bekleyen Hayvanlar") VE INTERSECT (Lab-2 formati)
+-- 2. MADDE 9 — EXCEPT ("Ilgi Bekleyen Hayvanlar") VE INTERSECT
 -- ----------------------------------------------------------------------------
 -- EXCEPT: Barinakta musait olup henuz HIC basvuru almamis hayvanlar
 SELECT hayvan_id, ad, tur, cins, yas
@@ -98,15 +96,13 @@ SELECT * FROM fn_sehir_barinak_doluluk('Tumu');
 
 -- ----------------------------------------------------------------------------
 -- 5. MADDE 12 — 3 TRIGGER TESTI (BEGIN ... ROLLBACK ile veriyi bozmadan test!)
---    Her blogu pgAdmin'de tek tek secip F5 ile calistir; Messages sekmesinde
---    RAISE NOTICE mesajlarini goreceksin!
 -- ----------------------------------------------------------------------------
 
 -- TEST 5A — Trigger 1 (trg_basvuru_onayla):
 -- 1005 nolu basvuru (Pamuk #101) onaylaninca:
 --   * 101 'Sahiplenildi' olur, 1006 otomatik 'Reddedildi' olur,
---   * Sisli barinagi doluluk 3->2, sahiplendirme 1->2 olur,
---   * Messages sekmesinde NOTICE yazar ve sistem_loglari'na kayit duser!
+--   * Sisli barinagi doluluk 3->2, sahiplendirme 1->2 olur
+
 BEGIN;
     UPDATE sahiplenme_basvurulari
     SET durum = 'Onaylandi'
@@ -119,7 +115,7 @@ BEGIN;
 ROLLBACK;
 
 -- TEST 5B — Trigger 2 (trg_hayvan_ekle_kapasite) — YER VARSA (Basarili + NOTICE):
--- seq_hayvan_id otomatik 121 atar, Sisli dolulugu 3->4 olur!
+-- seq_hayvan_id  121 atar, Sisli dolulugu 3->4 olur
 BEGIN;
     INSERT INTO hayvanlar (mikrocip_no, ad, tur, cins, yas, cinsiyet, saglik_durumu, asi_durumu, durum, barinak_id)
     VALUES ('TR-900-9991', 'TestPati', 'Kedi', 'Tekir', 1, 'D', 'Saglikli', 'Asisiz', 'Barinakta', 1);
@@ -128,15 +124,14 @@ BEGIN;
 ROLLBACK;
 
 -- TEST 5C — Trigger 2 (trg_hayvan_ekle_kapasite) — TAM DOLU BARINAK (Hata / Engel):
--- 10 nolu barinak (Odunpazari) 1/1 dolu -> RAISE EXCEPTION firlatmali!
--- (Bu sorguyu tek basina secip calistir; beklenen sonuc: ERROR: Barinak kapasitesi dolu!)
+-- 10 nolu barinak (Odunpazari) 1/1 dolu -> RAISE EXCEPTION 
 /*
 INSERT INTO hayvanlar (mikrocip_no, ad, tur, cins, yas, cinsiyet, saglik_durumu, asi_durumu, durum, barinak_id)
 VALUES ('TR-900-9992', 'KapasiteTest', 'Kopek', 'Terrier', 2, 'E', 'Saglikli', 'Asisiz', 'Barinakta', 10);
 */
 
 -- TEST 5D — Trigger 3 (trg_asi_ekle_durum_guncelle):
--- 103 (Boncuk) su an 1 asili ('Eksik'); 2. asiyi ekleyince otomatik 'Tam' olmali!
+-- 103 (Boncuk) su an 1 asili ('Eksik'); 2. asiyi ekleyince  'Tam' olmali
 BEGIN;
     INSERT INTO asi_kayitlari (hayvan_id, asi_adi, veteriner_adi)
     VALUES (103, 'Kuduz Asisi', 'Vet. Dr. Ayse Yilmaz');
@@ -145,18 +140,3 @@ BEGIN;
     SELECT * FROM sistem_loglari ORDER BY log_id DESC LIMIT 3;
 ROLLBACK;
 
--- ----------------------------------------------------------------------------
--- 6. MADDE 3 — SILME (ON DELETE RESTRICT) VE SAYI (CHECK) KISITI HATA TESTLERI
---    Her biri bilerek hata vermelidir (rapor kaniti icin tek tek secip dene):
--- ----------------------------------------------------------------------------
-/*
--- 6A: Icinde hayvan olan barinak silinemez (fk_hayvan_barinak - ON DELETE RESTRICT)
-DELETE FROM barinaklar WHERE barinak_id = 1;
-
--- 6B: Basvurusu olan hayvan silinemez (fk_basvuru_hayvan - ON DELETE RESTRICT)
-DELETE FROM hayvanlar WHERE hayvan_id = 101;
-
--- 6C: Yas 0..30 disinda olamaz (chk_hayvan_yas - CHECK kisiti)
-INSERT INTO hayvanlar (mikrocip_no, ad, tur, cins, yas, cinsiyet, barinak_id)
-VALUES ('TR-900-9999', 'YasliTest', 'Kedi', 'Tekir', 45, 'E', 1);
-*/

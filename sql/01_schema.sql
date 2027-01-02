@@ -1,19 +1,9 @@
 -- ============================================================================
 -- DOSYA:   sql/01_schema.sql
--- SORUMLU: SQL-1 (Veritabani Mimari)
--- CALISMA SIRASI: 1 / 3  (Once bu dosya, sonra 02_seed_data.sql, sonra 03)
 -- ============================================================================
--- BU DOSYADA NELER YAPILACAK?
 --   Bu dosya PawMatch veritabaninin tum temel yapisini olusturur.
---   Proje duyurusundaki su zorunlu maddeleri karsilar:
---     * Madde 1: En az 4 tablo -> Bizde 6 dengeli tablo olacak
---     * Madde 2: PRIMARY KEY ve FOREIGN KEY kisitlari
---     * Madde 3: Silme kisiti (ON DELETE RESTRICT / CASCADE) ve
---                Sayi kisiti (CHECK: yas 0..30, kapasite > 0, doluluk 0..kapasite)
---     * Madde 7: En az 1 INDEX (arayuz aramasinda kullanilacak!)
---     * Madde 8: En az 1 acik SEQUENCE (arayuzden INSERT'te otomatik ID!)
 --
--- KILITLI TABLO VE SUTUN ISIMLERI (Arayuz ekibi bunlara baglidir, DEGISTIRMEYIN!):
+-- KILITLI TABLO VE SUTUN ISIMLERI :
 --   1. barinaklar (barinak_id PK, ad, sehir, adres, kapasite CHECK>0,
 --                  mevcut_doluluk DEFAULT 0 CHECK 0..kapasite,
 --                  toplam_sahiplendirme DEFAULT 0 CHECK>=0)
@@ -46,11 +36,10 @@
 --   - INDEX:    idx_hayvan_mikrocip  ON hayvanlar(mikrocip_no)
 --
 -- NOT: Sabit metin degerleri (Barinakta, Saglikli, Onaylandi vb.) ASCII tutulur;
---      arayuz bunlari kullaniciya duzgun Turkce etiketle gosterir.
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
--- 0. TEMIZLIK (Tekrar calistirinca "zaten var" hatasi almamak icin)
+-- 0. TEMIZLIK 
 -- ----------------------------------------------------------------------------
 DROP TABLE IF EXISTS sistem_loglari CASCADE;
 DROP TABLE IF EXISTS sahiplenme_basvurulari CASCADE;
@@ -62,7 +51,7 @@ DROP SEQUENCE IF EXISTS seq_hayvan_id CASCADE;
 DROP SEQUENCE IF EXISTS seq_basvuru_id CASCADE;
 
 -- ----------------------------------------------------------------------------
--- 1. SEQUENCE TANIMLARI (Lab-2 formati)
+-- 1. SEQUENCE TANIMLARI 
 -- ----------------------------------------------------------------------------
 CREATE SEQUENCE seq_hayvan_id
     INCREMENT BY 1
@@ -73,7 +62,7 @@ CREATE SEQUENCE seq_basvuru_id
     START WITH 1001;
 
 -- ----------------------------------------------------------------------------
--- 2. TABLOLAR (Lab-1 ve Lab-2 CONSTRAINT formati)
+-- 2. TABLOLAR 
 -- ----------------------------------------------------------------------------
 
 -- Tablo 1: barinaklar
@@ -175,7 +164,7 @@ CREATE TABLE sistem_loglari (
 );
 
 -- ----------------------------------------------------------------------------
--- 3. INDEX TANIMLARI (Arayuz aramalari icin - Proje Madde 7)
+-- 3. INDEX TANIMLARI 
 -- ----------------------------------------------------------------------------
 CREATE INDEX idx_hayvan_tur_durum ON hayvanlar (tur, durum);
 CREATE INDEX idx_hayvan_mikrocip  ON hayvanlar (mikrocip_no);

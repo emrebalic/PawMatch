@@ -1,7 +1,7 @@
 r"""
 PawMatch Web API + Statik Sunucu (Starlette + Uvicorn + PostgreSQL)
 ==================================================================
-Entegrasyon & Backend: Ilke Asan
+
 Calistirma:
     .\.venv\Scripts\python.exe backend/server.py
     -> http://127.0.0.1:8000
